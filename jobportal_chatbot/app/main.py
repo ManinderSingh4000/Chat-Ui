@@ -27,6 +27,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def index():
+    return {"message": "Welcome into The Dashboard "}
+
 @app.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
 
