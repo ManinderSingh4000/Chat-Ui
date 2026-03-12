@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "jobportal-chatbot"
+version = "0.1.0"
+description = ""
+authors = ["Maninder Singh <jack.davidputra2200@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = "^0.135.1"
+uvicorn = "^0.41.0"
+pydantic = "^2.12.5"
+pydantic-settings = "^2.13.1"
+
+
+[tool.poetry.group.dev.dependencies]
+black = "^26.3.0"
+pytest = "^9.0.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
