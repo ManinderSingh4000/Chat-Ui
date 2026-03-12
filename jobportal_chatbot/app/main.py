@@ -7,7 +7,6 @@ from pydantic_settings import BaseSettings
 
 from fastapi.middleware.cors import CORSMiddleware
 
-from mangum import Mangum
 
 
 
@@ -17,7 +16,6 @@ app = FastAPI(
     version= VERSION
 )
 
-handler = Mangum(app)
 
 app.add_middleware(
     CORSMiddleware,
