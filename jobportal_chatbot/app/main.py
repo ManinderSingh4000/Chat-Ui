@@ -32,11 +32,11 @@ def index():
     return {"message": "Welcome into The Dashboard "}
 
 
-@app.get("\health")
+@app.get("/health")
 def health():
     return {"health" : "ok"}
 
-@app.post("\chat", response_model=ChatResponse)
+@app.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
 
     session_id, session = get_or_create_session(request.session_id)
