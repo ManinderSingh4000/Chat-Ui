@@ -16,6 +16,9 @@ class State(str, Enum):
 
     SCAM_REPORT = "SCAM_REPORT"
     
+    FACING_DIFFICULTY = "FACING_DIFFICULTY"
+
+
     END = "END"
 
 

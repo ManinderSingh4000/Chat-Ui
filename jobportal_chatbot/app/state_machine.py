@@ -1,5 +1,6 @@
 from app.session import State
-from app.handlers import start, job_seeker, employer, scam
+from app.handlers import start, job_seeker, employer, scam , help
+
 
 
 def handle_message(session, message=None, action_id=None):
@@ -29,6 +30,10 @@ def handle_message(session, message=None, action_id=None):
         if action_id == "scam":
             session.state = State.SCAM_REPORT
             return scam.scam_info()
+        
+        if action_id == "facing_difficulty":
+            session.state = State.FACING_DIFFICULTY
+            return help.facing_difficulty()
 
     # 🔹 JOB SEEKER MENU
     if state == State.JOB_SEEKER_MENU:
@@ -89,6 +94,22 @@ def handle_message(session, message=None, action_id=None):
         session.metadata["skill"] = message
         session.state = State.EMPLOYER_MENU
         return employer.show_search_results(message)
+    
+    if state == State.FACING_DIFFICULTY:
+
+        if action_id == "main_menu":
+            session.state = State.MAIN_MENU
+            return start.main_menu()
+
+        if action_id == "all_good":
+            session.state = State.END
+            return {
+                "reply": "Glad everything is sorted! Let me know if you need anything else.",
+                "buttons": [
+                    {"id": "main_menu", "label": "Main Menu"}
+                ],
+                "input_enabled": False,
+            }
 
     # 🔹 SAFE FALLBACK
     return {
